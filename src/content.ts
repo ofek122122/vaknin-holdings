@@ -74,7 +74,7 @@ export const vision = {
   caption: "An image of possibility · A place to start imagining",
   // 2 × 2 collage, in reading order: top-left, top-right, bottom-left, bottom-right.
   collage: [
-    { src: "/images/vision-field.webp", alt: "An open green field with a marked plot at sunset" },
+    { src: "/images/vision-field.webp", alt: "An open green field with a staked-out plot at golden hour, rolling hills behind" },
     { src: "/images/vision-family.webp", alt: "A young family looking out over open land toward a small town on a sunny day" },
     { src: "/images/vision-day.webp", alt: "The family standing in a green park-like field on a bright day" },
     { src: "/images/vision-sunset.webp", alt: "The family watching the sunset over rolling countryside" },
