@@ -7,7 +7,7 @@ export default function About() {
       {/* watermark year */}
       <span
         data-parallax="0.12"
-        className="pointer-events-none absolute -right-8 top-16 font-serif text-[clamp(10rem,26vw,24rem)] leading-none font-bold text-ivory select-none"
+        className="pointer-events-none absolute -right-8 top-16 font-serif text-[clamp(10rem,26vw,24rem)] leading-none font-bold text-gold/[0.16] select-none"
         aria-hidden="true"
       >
         {about.formed.year}
