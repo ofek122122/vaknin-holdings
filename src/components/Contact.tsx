@@ -1,14 +1,9 @@
-import { useCallback, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import Lines from "./Lines";
-import ContactModal from "./ContactModal";
+import ContactForm from "./ContactForm";
 import { Monogram } from "./Logo";
 import { contact } from "../content";
 
 export default function Contact() {
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-
   return (
     <section id="contact" className="relative isolate overflow-hidden bg-pine py-32 text-center text-paper md:py-48">
       {/* giant monogram watermark */}
@@ -32,26 +27,15 @@ export default function Contact() {
           {contact.body}
         </p>
 
-        <div data-reveal="fade" className="mt-14" style={{ "--d": "0.35s" } as React.CSSProperties}>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            className="btn-lux solid text-[0.95rem] font-bold tracking-[0.2em] uppercase"
-          >
-            {contact.cta}
-            <ArrowRight size={16} strokeWidth={1.25} />
-          </button>
+        <ContactForm />
 
-          {contact.email || contact.phone ? (
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 text-paper/80 sm:flex-row sm:gap-12">
-              {contact.email && <a href={`mailto:${contact.email}`} className="link-lux">{contact.email}</a>}
-              {contact.phone && <a href={`tel:${contact.phone}`} className="link-lux">{contact.phone}</a>}
-            </div>
-          ) : null}
-        </div>
+        {contact.email || contact.phone ? (
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 text-paper/80 sm:flex-row sm:gap-12">
+            {contact.email && <a href={`mailto:${contact.email}`} className="link-lux">{contact.email}</a>}
+            {contact.phone && <a href={`tel:${contact.phone}`} className="link-lux">{contact.phone}</a>}
+          </div>
+        ) : null}
       </div>
-      <ContactModal open={open} onClose={close} />
     </section>
   );
 }
