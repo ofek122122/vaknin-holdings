@@ -14,10 +14,10 @@ export default function Contact() {
       {/* giant monogram watermark */}
       <div
         data-parallax="0.1"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-gold/[0.07]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-gold/[0.22]"
         aria-hidden="true"
       >
-        <Monogram className="h-[46rem] w-[46rem] max-w-none" />
+        <Monogram className="h-[21rem] w-[21rem] max-w-none sm:h-[46rem] sm:w-[46rem]" />
       </div>
 
       <div className="container-x">
