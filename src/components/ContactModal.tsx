@@ -95,9 +95,9 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
       const res = await fetch(form.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...form.extra, ...values, source: "Vaknin Holdings website" }),
+        body: JSON.stringify({ ...form.extra, ...values, company: fd.get("company") ?? "" }),
       });
-      setStatus(res.ok ? "sent" : "error");
+      setStatus(res.ok ? "sent" : res.status === 503 ? "not-connected" : "error");
     } catch {
       setStatus("error");
     }

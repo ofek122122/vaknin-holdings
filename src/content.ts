@@ -182,9 +182,9 @@ export const form = {
   successBody: "Your details were sent. We will be in touch soon.",
   errorBody: "Something went wrong and your details were not sent. Please try again.",
   notConnected: "This form is not connected yet, so your details were not sent.",
-  // Where submissions are POSTed as JSON (e.g. a Formspree / Web3Forms URL or your own API).
-  // Leave empty until it is set up — the form will say it is not connected instead of pretending to send.
-  endpoint: "",
+  // Submissions go to the site's own email function (api/contact.ts). The recipient
+  // address and the sending account are set in Vercel → Settings → Environment Variables.
+  endpoint: "/api/contact",
   // Extra fields sent with every submission (e.g. { access_key: "..." } for Web3Forms).
   extra: {} as Record<string, string>,
 };
