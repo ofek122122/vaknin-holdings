@@ -3,14 +3,14 @@ import { equalHousingStatement } from "../components/EqualHousing";
 import { company } from "../content";
 
 /** How to reach the company: a published email if there is one, otherwise the contact form. */
-function ContactLine({ topic }: { topic: string }) {
+function ContactLine({ topic, start = false }: { topic: string; start?: boolean }) {
   return company.email ? (
     <>
-      email us at <a href={`mailto:${company.email}`}>{company.email}</a> with “{topic}” in the subject line
+      {start ? "Email" : "email"} us at <a href={`mailto:${company.email}`}>{company.email}</a> with “{topic}” in the subject line
     </>
   ) : (
     <>
-      use the “Plan Your Next Step” form on our <a href="/#contact">website</a> and mention “{topic}” in your message
+      {start ? "Use" : "use"} the “Plan Your Next Step” form on our <a href="/#contact">website</a> and mention “{topic}” in your message
     </>
   );
 }
@@ -150,7 +150,7 @@ export function PrivacyPolicy() {
 
       <Section title="12. Contact us">
         <p>
-          Questions about this policy or our privacy practices? <ContactLine topic="Privacy" />.
+          Questions about this policy or our privacy practices? <ContactLine topic="Privacy" start />.
         </p>
         <p className="text-sm text-mute">Effective date: {LAST_UPDATED}.</p>
       </Section>
@@ -265,7 +265,7 @@ export function TermsOfUse() {
       <Section title="12. Changes and contact">
         <p>
           We may update these terms by posting a new version on this page with a new “Last updated” date. Questions about
-          these terms? <ContactLine topic="Terms of Use" />.
+          these terms? <ContactLine topic="Terms of Use" start />.
         </p>
       </Section>
     </LegalLayout>
