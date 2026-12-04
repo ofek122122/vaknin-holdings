@@ -37,15 +37,15 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         } ${scrolled && !open ? "bg-paper/85 backdrop-blur-xl" : "bg-transparent"}`}
       >
-        <div className="container-x flex h-24 items-center md:h-28 justify-between gap-6">
+        <div className="container-x flex h-24 items-center justify-between gap-6 md:h-32">
           <Logo light={light} />
 
-          <nav className="hidden items-center gap-10 lg:flex xl:gap-12" aria-label="Main">
+          <nav className="hidden items-center gap-10 xl:flex 2xl:gap-12" aria-label="Main">
             {nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className={`link-lux pb-1 text-[0.86rem] font-bold tracking-[0.2em] uppercase transition-colors duration-700 ${
+                className={`link-lux pb-1 whitespace-nowrap text-[0.95rem] font-bold tracking-[0.18em] uppercase transition-colors duration-700 ${
                   light ? "text-paper/85 hover:text-paper" : "text-ink/75 hover:text-night"
                 }`}
               >
@@ -57,7 +57,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           <div className="flex items-center gap-4">
             <a
               href={navCta.href}
-              className={`btn-lux hidden !px-7 !py-4 text-[0.8rem] font-bold tracking-[0.22em] uppercase md:inline-flex ${
+              className={`btn-lux hidden !px-8 !py-[1.1rem] whitespace-nowrap text-[0.88rem] font-bold tracking-[0.2em] uppercase md:inline-flex ${
                 light ? "text-paper" : "text-night"
               }`}
             >
@@ -66,7 +66,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className={`relative z-[60] flex h-12 w-12 flex-col items-center justify-center gap-[7px] lg:hidden ${
+              className={`relative z-[60] flex h-12 w-12 flex-col items-center justify-center gap-[7px] xl:hidden ${
                 light ? "text-paper" : "text-night"
               }`}
               aria-label={open ? "Close menu" : "Open menu"}
@@ -88,7 +88,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       {/* Full-screen mobile menu */}
       <div
         id="menu"
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-pine px-8 transition-[clip-path,visibility] duration-1000 ease-[var(--ease-lux)] lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-pine px-8 transition-[clip-path,visibility] duration-1000 ease-[var(--ease-lux)] xl:hidden ${
           open ? "visible [clip-path:inset(0_0_0_0)]" : "pointer-events-none invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
