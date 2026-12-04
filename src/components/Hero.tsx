@@ -31,10 +31,10 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="container-x pt-20 pb-16 md:pt-28 md:pb-24">
           <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${v}`}>
             <span data-reveal="rule" className={`block h-px w-14 bg-gold ${v}`} style={{ "--d": "0.2s" } as React.CSSProperties} />
-            <span data-reveal="fade" className={`label text-gold-soft ${v}`} style={{ "--d": "0.25s" } as React.CSSProperties}>
+            <span data-reveal="fade" className={`font-sans text-[0.8rem] font-bold tracking-[0.2em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-gold-soft ${v}`} style={{ "--d": "0.25s" } as React.CSSProperties}>
               {hero.eyebrow}
             </span>
-            <span data-reveal="fade" className={`label text-paper/65 ${v}`} style={{ "--d": "0.35s" } as React.CSSProperties}>
+            <span data-reveal="fade" className={`font-sans text-[0.8rem] font-bold tracking-[0.2em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-paper/65 ${v}`} style={{ "--d": "0.35s" } as React.CSSProperties}>
               Formed {about.formed.year} · New York
             </span>
           </div>
