@@ -1,0 +1,38 @@
+import { brand } from "../content";
+
+export function Monogram({ className = "h-9 w-9" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none">
+      <rect x="1" y="1" width="46" height="46" stroke="currentColor" strokeWidth="0.75" opacity="0.6" />
+      <rect x="4.5" y="4.5" width="39" height="39" stroke="currentColor" strokeWidth="0.5" opacity="0.35" />
+      <path d="M13 14 L24 35 L35 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+      <path d="M18.5 14 L24 24.5 L29.5 14" stroke="currentColor" strokeWidth="0.8" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+export default function Logo({ light = false }: { light?: boolean }) {
+  return (
+    <a href="#top" className="flex items-center gap-4" aria-label="Vaknin Holdings — home">
+      <span className={light ? "text-gold-soft" : "text-gold"}>
+        <Monogram className="h-12 w-12 md:h-14 md:w-14" />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-serif text-[1.55rem] font-bold tracking-[0.2em] md:text-[1.95rem] uppercase transition-colors duration-700 ${
+            light ? "text-paper" : "text-night"
+          }`}
+        >
+          {brand.name}
+        </span>
+        <span
+          className={`mt-1.5 text-[0.66rem] font-bold tracking-[0.55em] md:text-[0.8rem] uppercase transition-colors duration-700 ${
+            light ? "text-gold-soft" : "text-gold"
+          }`}
+        >
+          {brand.sub}
+        </span>
+      </span>
+    </a>
+  );
+}
