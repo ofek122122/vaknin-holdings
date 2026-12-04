@@ -9,7 +9,7 @@ export default function Journey() {
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p data-reveal="fade" className="label text-gold-soft">{journey.eyebrow}</p>
+            <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-soft">{journey.eyebrow}</p>
             <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.02] font-bold">
               <Lines lines={["A clear path starts"]} />
               <span className="text-gold-soft italic">

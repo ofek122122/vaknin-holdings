@@ -15,7 +15,7 @@ export default function About() {
 
       <div className="container-x relative grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p data-reveal="fade" className="label text-gold-ink">{about.eyebrow}</p>
+          <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-ink">{about.eyebrow}</p>
           <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.02] font-bold text-night">
             <Lines lines={["Vaknin", "Holdings LLC"]} />
           </h2>

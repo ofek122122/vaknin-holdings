@@ -9,7 +9,7 @@ export default function Faq() {
     <section id="faq" className="bg-paper py-28 md:py-44">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p data-reveal="fade" className="label text-gold-ink">{faq.eyebrow}</p>
+          <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-ink">{faq.eyebrow}</p>
           <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.4rem,4.2vw,4.6rem)] leading-[1.02] font-bold text-night">
             <Lines lines={[faq.titleA]} />
             <span className="text-gold-ink italic">

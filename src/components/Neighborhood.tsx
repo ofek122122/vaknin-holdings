@@ -6,7 +6,7 @@ export default function Neighborhood() {
     <section className="bg-pine pt-28 pb-20 text-paper md:pt-40 md:pb-28">
       {/* slogan first… */}
       <div className="container-x text-center">
-        <p data-reveal="fade" className="label text-gold-soft">{neighborhood.eyebrow}</p>
+        <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-soft">{neighborhood.eyebrow}</p>
         <h2 data-reveal="lines" className="mx-auto mt-8 max-w-4xl font-serif text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[1] font-bold">
           <Lines lines={[neighborhood.titleA]} />
           <span className="text-gold-soft italic">

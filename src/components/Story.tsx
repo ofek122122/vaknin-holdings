@@ -7,7 +7,7 @@ export default function Story() {
       {/* slogan on the left, story on the right… */}
       <div className="container-x grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <p data-reveal="fade" className="label text-gold-ink">{story.eyebrow}</p>
+          <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-ink">{story.eyebrow}</p>
           <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.02] font-bold text-night">
             <Lines lines={["What begins", "as a dream"]} />
             <span className="text-gold-ink italic">

@@ -21,7 +21,7 @@ export default function Contact() {
       </div>
 
       <div className="container-x">
-        <p data-reveal="fade" className="label text-gold-soft">{contact.eyebrow}</p>
+        <p data-reveal="fade" className="font-sans text-[1.05rem] font-bold tracking-[0.2em] uppercase sm:text-[1.2rem] text-gold-soft">{contact.eyebrow}</p>
         <h2 data-reveal="lines" className="mx-auto mt-8 max-w-5xl font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.98] font-bold">
           <Lines lines={["Give your dream"]} />
           <span className="text-gold-soft italic">
