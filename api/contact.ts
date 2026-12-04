@@ -7,8 +7,13 @@
 //   RESEND_API_KEY       Resend API key                          ┐ option B
 //   RESEND_FROM          e.g. "Vaknin Holdings <hello@yourdomain>" ┘ (needs a verified domain)
 //
-// Until CONTACT_TO_EMAIL and one sending option are set, the endpoint answers 503
-// and the form tells the visitor plainly that nothing was sent.
+// With only CONTACT_TO_EMAIL set, inquiries go through FormSubmit (formsubmit.co):
+// free, no account and no password. The first submission sends a one-time
+// "Activate form" email to that address; once it is clicked, delivery starts.
+// The address stays server-side and never appears in the page.
+//
+// Without CONTACT_TO_EMAIL the endpoint answers 503 and the form tells the
+// visitor plainly that nothing was sent.
 
 import nodemailer from "nodemailer";
 import { html, subject, text, type Inquiry } from "./_email.js";
@@ -62,7 +67,7 @@ export async function POST(request: Request): Promise<Response> {
   const gmailUser = process.env.GMAIL_USER?.trim();
   const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  if (!to || (!(gmailUser && gmailPass) && !resendKey)) {
+  if (!to) {
     return json(503, { ok: false, error: "not_configured" });
   }
 
@@ -89,7 +94,7 @@ export async function POST(request: Request): Promise<Response> {
         auth: { user: gmailUser, pass: gmailPass },
       });
       await transport.sendMail({ ...message, from: `"Vaknin Holdings Website" <${gmailUser}>` });
-    } else {
+    } else if (resendKey) {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
@@ -103,6 +108,25 @@ export async function POST(request: Request): Promise<Response> {
         }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+    } else {
+      const origin = `https://${site}`;
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", Origin: origin, Referer: `${origin}/` },
+        body: JSON.stringify({
+          Name: inquiry.name,
+          email: inquiry.email,
+          Phone: inquiry.phone,
+          Message: inquiry.message || "(no message)",
+          Received: when,
+          _subject: message.subject,
+          _replyto: inquiry.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (!res.ok || String(out.success) !== "true") throw new Error(`FormSubmit ${res.status}: ${out.message ?? ""}`);
     }
   } catch (err) {
     console.error("contact: send failed", err);
