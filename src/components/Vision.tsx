@@ -6,10 +6,10 @@ export default function Vision() {
     <section id="vision" className="relative overflow-hidden bg-ivory py-28 md:py-44">
       <div className="container-x grid items-center gap-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p data-reveal="fade" className="label text-gold">{vision.eyebrow}</p>
+          <p data-reveal="fade" className="label text-gold-ink">{vision.eyebrow}</p>
           <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.02] font-bold text-night">
             <Lines lines={["You see an", "open field."]} />
-            <span className="text-gold italic">
+            <span className="text-gold-ink italic">
               <Lines lines={["We see a", "beginning."]} delay={0.18} />
             </span>
           </h2>

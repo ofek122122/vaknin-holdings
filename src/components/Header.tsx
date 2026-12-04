@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { nav, navCta } from "../content";
 
-export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+export default function Header({ solid = false }: { solid?: boolean }) {
+  const [scrolled, setScrolled] = useState(solid);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const lastY = useRef(0);
@@ -11,7 +11,7 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 60);
+      setScrolled(solid || y > 60);
       setHidden(y > 400 && y > lastY.current + 4);
       if (y < lastY.current - 4 || y < 400) setHidden(false);
       lastY.current = y;
@@ -19,7 +19,7 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [solid]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -88,8 +88,8 @@ export default function Header() {
       {/* Full-screen mobile menu */}
       <div
         id="menu"
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-night px-8 transition-[clip-path] duration-1000 ease-[var(--ease-lux)] lg:hidden ${
-          open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-night px-8 transition-[clip-path,visibility] duration-1000 ease-[var(--ease-lux)] lg:hidden ${
+          open ? "visible [clip-path:inset(0_0_0_0)]" : "pointer-events-none invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
         <nav className="flex flex-col gap-2" aria-label="Mobile">
@@ -109,15 +109,16 @@ export default function Header() {
               </span>
             </a>
           ))}
+
+          <a
+            href={navCta.href}
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+            className="btn-lux solid mt-12 text-[0.82rem] font-bold tracking-[0.24em] uppercase"
+          >
+            {navCta.label}
+          </a>
         </nav>
-        <a
-          href={navCta.href}
-          onClick={() => setOpen(false)}
-          tabIndex={open ? 0 : -1}
-          className="btn-lux solid mt-12 text-[0.82rem] font-bold tracking-[0.24em] uppercase"
-        >
-          {navCta.label}
-        </a>
       </div>
     </>
   );

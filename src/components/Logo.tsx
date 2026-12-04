@@ -13,8 +13,8 @@ export function Monogram({ className = "h-9 w-9" }: { className?: string }) {
 
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="#top" className="flex items-center gap-4" aria-label="Vaknin Holdings — home">
-      <span className={light ? "text-gold-soft" : "text-gold"}>
+    <a href="/#top" className="flex items-center gap-4">
+      <span className={light ? "text-gold-soft" : "text-gold-ink"}>
         <Monogram className="h-12 w-12 md:h-14 md:w-14" />
       </span>
       <span className="flex flex-col leading-none">
@@ -27,11 +27,12 @@ export default function Logo({ light = false }: { light?: boolean }) {
         </span>
         <span
           className={`mt-1.5 text-[0.75rem] font-bold tracking-[0.5em] md:text-[0.8rem] uppercase transition-colors duration-700 ${
-            light ? "text-gold-soft" : "text-gold"
+            light ? "text-gold-soft" : "text-gold-ink"
           }`}
         >
           {brand.sub}
         </span>
+        <span className="sr-only"> — home</span>
       </span>
     </a>
   );

@@ -7,13 +7,13 @@ export const brand = {
 };
 
 export const nav = [
-  { label: "About Us", href: "#about" },
-  { label: "Our Vision", href: "#vision" },
-  { label: "The Journey", href: "#journey" },
-  { label: "FAQs", href: "#faq" },
+  { label: "About Us", href: "/#about" },
+  { label: "Our Vision", href: "/#vision" },
+  { label: "The Journey", href: "/#journey" },
+  { label: "FAQs", href: "/#faq" },
 ];
 
-export const navCta = { label: "Your First Step", href: "#contact" };
+export const navCta = { label: "Your First Step", href: "/#contact" };
 
 export const hero = {
   eyebrow: "Vaknin Holdings · Land & Possibility",
@@ -188,6 +188,22 @@ export const form = {
   // Extra fields sent with every submission (e.g. { access_key: "..." } for Web3Forms).
   extra: {} as Record<string, string>,
 };
+
+// Company details used on the legal pages.
+export const company = {
+  legalName: "Vaknin Holdings LLC",
+  state: "New York",
+  formed: "March 12, 2015",
+  // TODO: add a public email for privacy / accessibility requests when available.
+  email: "",
+  site: "vaknin-holdings.vercel.app",
+};
+
+export const legalNav = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
+  { label: "Accessibility", href: "/accessibility" },
+];
 
 export const footer = {
   copyright: `© ${new Date().getFullYear()} Vaknin Holdings. All rights reserved.`,

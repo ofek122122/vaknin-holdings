@@ -10,7 +10,7 @@ export default function Marquee() {
             {row.map((w, i) => (
               <span key={`${k}-${i}`} className="flex items-center">
                 <span className="px-8 font-serif text-3xl font-bold text-night italic md:text-4xl">{w}</span>
-                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-gold" aria-hidden="true">
+                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-gold-ink" aria-hidden="true">
                   <path d="M6 0 L12 6 L6 12 L0 6 Z" fill="currentColor" />
                 </svg>
               </span>

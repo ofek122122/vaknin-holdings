@@ -9,10 +9,10 @@ export default function Faq() {
     <section id="faq" className="bg-paper py-28 md:py-44">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p data-reveal="fade" className="label text-gold">{faq.eyebrow}</p>
+          <p data-reveal="fade" className="label text-gold-ink">{faq.eyebrow}</p>
           <h2 data-reveal="lines" className="mt-7 font-serif text-[clamp(2.4rem,4.2vw,4.6rem)] leading-[1.02] font-bold text-night">
             <Lines lines={[faq.titleA]} />
-            <span className="text-gold italic">
+            <span className="text-gold-ink italic">
               <Lines lines={["Straightforward", "questions."]} delay={0.1} />
             </span>
           </h2>
@@ -38,9 +38,10 @@ export default function Faq() {
                     onClick={() => setOpenIndex(open ? null : i)}
                     aria-expanded={open}
                     aria-controls={id}
+                    id={`${id}-q`}
                     className="group flex w-full items-center gap-6 py-8 text-left"
                   >
-                    <span className="w-8 shrink-0 font-serif text-lg text-gold italic">0{i + 1}</span>
+                    <span className="w-8 shrink-0 font-serif text-lg text-gold-ink italic">0{i + 1}</span>
                     <span className="flex-1 font-serif text-[1.55rem] leading-snug text-night transition-transform duration-700 ease-[var(--ease-lux)] group-hover:translate-x-1.5 md:text-[1.85rem]">
                       {item.q}
                     </span>
@@ -57,6 +58,7 @@ export default function Faq() {
                 <div
                   id={id}
                   role="region"
+                  aria-labelledby={`${id}-q`}
                   className={`grid transition-[grid-template-rows] duration-700 ease-[var(--ease-lux)] ${
                     open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}

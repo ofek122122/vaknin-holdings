@@ -145,10 +145,10 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
           <X size={22} strokeWidth={1.25} />
         </button>
 
-        <div className="flex min-h-0 flex-1 flex-col px-6 pt-[clamp(2.75rem,6vh,4rem)] pb-[clamp(1.25rem,4vh,3rem)] sm:px-12">
+        <div className="flex min-h-0 flex-1 flex-col px-6 pt-[clamp(2.5rem,6vh,4rem)] pb-[clamp(1.25rem,4vh,3rem)] sm:px-12">
           {done ? (
             <div className="my-auto py-6 text-center" role="status">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold text-gold">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold text-gold-ink">
                 <Check size={28} strokeWidth={1.5} />
               </span>
               <h2 id={titleId} className="mt-8 font-serif text-4xl font-bold text-night">
@@ -166,7 +166,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
             </div>
           ) : (
             <>
-              <p className="label text-gold [@media(max-height:700px)]:hidden">Vaknin Holdings</p>
+              <p className="label text-gold-ink [@media(max-height:700px)]:hidden">Vaknin Holdings</p>
               <h2
                 id={titleId}
                 className="mt-[clamp(0.25rem,1.2vh,1rem)] pr-10 font-serif text-[clamp(1.9rem,5.2vh,3rem)] leading-[1.05] font-bold text-night"
@@ -209,13 +209,13 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                   </Field>
                 </div>
                 {/* the message box grows/shrinks to fill whatever height is left */}
-                <Field id="f-message" label={form.fields.message} className="flex min-h-[6rem] flex-1 flex-col">
+                <Field id="f-message" label={form.fields.message} className="flex min-h-[4.5rem] flex-1 flex-col">
                   <textarea
                     id="f-message" name="message"
                     placeholder={form.fields.messagePlaceholder}
                     value={values.message} onChange={set("message")}
                     tabIndex={open ? 0 : -1}
-                    className={`${inputCls} min-h-[3.25rem] flex-1 resize-none leading-relaxed placeholder:text-ink/35`}
+                    className={`${inputCls} min-h-[2.25rem] flex-1 resize-none leading-relaxed placeholder:text-ink/35`}
                   />
                 </Field>
 
@@ -228,8 +228,17 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                   </p>
                 )}
 
+                <p className="text-xs leading-relaxed text-mute">
+                  By sending, you agree that Vaknin Holdings may contact you by email, phone, or text message about your
+                  inquiry. Message and data rates may apply; reply STOP to opt out. See our{" "}
+                  <a href="/privacy" target="_blank" rel="noopener" className="text-gold-ink underline underline-offset-2" tabIndex={open ? 0 : -1}>
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
+
                 <div className="mt-[clamp(0.25rem,1vh,0.75rem)] flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-mute">* Required</p>
+                  <p className="text-xs text-mute [@media(max-height:700px)]:hidden">* Required</p>
                   <button
                     type="submit"
                     disabled={status === "sending"}
@@ -262,7 +271,7 @@ function Field({
     <div className={className}>
       <label htmlFor={id} className="label text-[0.65rem] text-mute">
         {label}
-        {required && <span className="text-gold"> *</span>}
+        {required && <span className="text-gold-ink"> *</span>}
       </label>
       {children}
       <p id={`${id}-err`} className="mt-1 min-h-[1rem] text-xs leading-4 text-red-800" aria-live="polite">

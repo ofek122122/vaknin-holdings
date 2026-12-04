@@ -22,6 +22,8 @@
   --color-pine-2: #1e3128;
   --color-gold: #b8955a;
   --color-gold-soft: #d9c29a;
+  /* gold for TEXT on light backgrounds — meets WCAG AA contrast (≥4.9:1) */
+  --color-gold-ink: #7e602b;
   --color-ink: #1b1e1a;
   --color-mute: #6f6a5f;
   --color-line: #ddd3c1;
@@ -37,6 +39,10 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
     font-weight: 450;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
   ::selection {
     @apply bg-gold text-night;
