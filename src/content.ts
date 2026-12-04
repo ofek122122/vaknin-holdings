@@ -187,6 +187,13 @@ export const form = {
   endpoint: "/api/contact",
   // Extra fields sent with every submission (e.g. { access_key: "..." } for Web3Forms).
   extra: {} as Record<string, string>,
+  // EmailJS (emailjs.com): when serviceId, templateId and publicKey are all set, the
+  // form sends through EmailJS instead of the endpoint above. These are public values.
+  emailjs: {
+    serviceId: "service_xbv2sob",
+    templateId: "template_oh11ich",
+    publicKey: "DwVn-W_y7y5sefaZa",
+  },
 };
 
 // Company details used on the legal pages.

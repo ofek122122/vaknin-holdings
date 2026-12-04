@@ -47,17 +47,41 @@ export default function ContactForm() {
       if (first) document.getElementById(`f-${first}`)?.focus();
       return;
     }
-    if (!form.endpoint) {
+    const ejs = form.emailjs;
+    const useEmailJs = Boolean(ejs.serviceId && ejs.templateId && ejs.publicKey);
+    if (!useEmailJs && !form.endpoint) {
       setStatus("not-connected");
       return;
     }
     setStatus("sending");
     try {
-      const res = await fetch(form.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...form.extra, ...values, company: fd.get("company") ?? "" }),
-      });
+      const res = useEmailJs
+        ? await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: ejs.serviceId,
+              template_id: ejs.templateId,
+              user_id: ejs.publicKey,
+              template_params: {
+                name: values.name.trim(),
+                email: values.email.trim(),
+                phone: values.phone.trim(),
+                message: values.message.trim() || "No message was added.",
+                time:
+                  new Date().toLocaleString("en-US", {
+                    timeZone: "America/New_York",
+                    dateStyle: "full",
+                    timeStyle: "short",
+                  }) + " (New York time)",
+              },
+            }),
+          })
+        : await fetch(form.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...form.extra, ...values, company: fd.get("company") ?? "" }),
+          });
       if (res.ok) {
         setSentName(values.name.trim().split(" ")[0]);
         setValues(empty);

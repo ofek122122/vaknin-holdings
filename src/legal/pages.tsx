@@ -75,7 +75,7 @@ export function PrivacyPolicy() {
         <ul>
           <li>
             with service providers that help us run this website and deliver your messages to us — our website hosting
-            provider (Vercel Inc.) and our email provider — who may use it only to provide those services;
+            provider (Vercel Inc.), our form-delivery service (EmailJS), and our email provider — who may use it only to provide those services;
           </li>
           <li>with professionals advising us, such as attorneys or accountants, under duties of confidentiality;</li>
           <li>when required by law, subpoena, or court order, or to protect our rights or the safety of others; and</li>
@@ -98,7 +98,7 @@ export function PrivacyPolicy() {
       <Section title="6. How we protect it">
         <p>
           This website is served only over an encrypted (HTTPS) connection. Form submissions are not stored in a website
-          database; they are delivered directly to our inbox. Access to inquiries is limited to the people who need them to
+          database; they are sent to our inbox through our form-delivery service. Access to inquiries is limited to the people who need them to
           respond. No method of transmission or storage is completely secure, but we use reasonable administrative,
           technical, and physical safeguards appropriate to the size of our business and the information we hold.
         </p>
