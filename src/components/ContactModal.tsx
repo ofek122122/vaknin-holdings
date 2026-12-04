@@ -113,7 +113,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
       {/* backdrop */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-night/80 backdrop-blur-sm transition-opacity duration-700 ease-[var(--ease-lux)] ${
+        className={`absolute inset-0 bg-pine/85 backdrop-blur-sm transition-opacity duration-700 ease-[var(--ease-lux)] ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />

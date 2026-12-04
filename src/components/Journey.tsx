@@ -5,7 +5,7 @@ const numerals = ["I", "II", "III", "IV"];
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative overflow-hidden bg-night py-28 text-paper md:py-44">
+    <section id="journey" className="relative overflow-hidden border-t border-paper/10 bg-pine py-28 text-paper md:py-44">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

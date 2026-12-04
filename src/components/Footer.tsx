@@ -4,7 +4,7 @@ import { brand, company, footer, legalNav, nav } from "../content";
 
 export default function Footer() {
   return (
-    <footer className="bg-night pb-10 text-paper">
+    <footer className="bg-pine pb-10 text-paper">
       <div className="container-x">
         <div className="h-px w-full bg-paper/10" />
         <div className="flex flex-col items-start gap-10 py-14 md:flex-row md:items-center md:justify-between">

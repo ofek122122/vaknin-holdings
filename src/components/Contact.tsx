@@ -10,7 +10,7 @@ export default function Contact() {
   const close = useCallback(() => setOpen(false), []);
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden bg-night py-32 text-center text-paper md:py-48">
+    <section id="contact" className="relative isolate overflow-hidden bg-pine py-32 text-center text-paper md:py-48">
       {/* giant monogram watermark */}
       <div
         data-parallax="0.1"

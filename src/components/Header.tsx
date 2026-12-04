@@ -88,7 +88,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       {/* Full-screen mobile menu */}
       <div
         id="menu"
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-night px-8 transition-[clip-path,visibility] duration-1000 ease-[var(--ease-lux)] lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-pine px-8 transition-[clip-path,visibility] duration-1000 ease-[var(--ease-lux)] lg:hidden ${
           open ? "visible [clip-path:inset(0_0_0_0)]" : "pointer-events-none invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >

@@ -7,7 +7,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section id="top" className="bg-forest text-paper">
       {/* 1 — the opening photo on its own, clear, no text over it */}
-      <div className="relative h-[max(20rem,min(100svh,71.8vw))] overflow-hidden bg-night">
+      <div className="relative h-[max(20rem,min(100svh,71.8vw))] overflow-hidden bg-pine">
         <img
           src={hero.image}
           alt={hero.imageAlt}
@@ -17,7 +17,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           fetchPriority="high"
         />
         {/* only a light shade at the top so the menu stays readable */}
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-night/75 via-night/30 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-pine/75 via-pine/30 to-transparent" />
         {/* scroll cue */}
         <div className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
           <span className="relative block h-14 w-px overflow-hidden bg-paper/25">
