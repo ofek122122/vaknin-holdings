@@ -5,7 +5,7 @@ import { about, hero, highlights } from "../content";
 export default function Hero({ ready }: { ready: boolean }) {
   const v = ready ? "is-visible" : "";
   return (
-    <section id="top" className="bg-pine text-paper">
+    <section id="top" className="bg-forest text-paper">
       {/* 1 — the opening photo on its own, clear, no text over it */}
       <div className="relative h-[max(20rem,min(100svh,71.8vw))] overflow-hidden bg-night">
         <img
