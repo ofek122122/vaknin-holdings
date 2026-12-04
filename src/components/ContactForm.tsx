@@ -76,7 +76,7 @@ export default function ContactForm() {
   return (
     <div
       ref={box}
-      className="relative mx-auto mt-16 w-full max-w-3xl bg-paper text-left text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]"
+      className="relative mx-auto mt-16 w-full max-w-3xl sm:mt-28 bg-paper text-left text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]"
     >
       <span className="absolute inset-x-0 top-0 block h-[3px] bg-gold" aria-hidden="true" />
 
