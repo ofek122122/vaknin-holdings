@@ -35,7 +35,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               {hero.eyebrow}
             </span>
             <span data-reveal="fade" className={`label text-paper/65 ${v}`} style={{ "--d": "0.35s" } as React.CSSProperties}>
-              Est. {about.formed.year} · New York
+              Formed {about.formed.year} · New York
             </span>
           </div>
 
