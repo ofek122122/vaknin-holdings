@@ -5,3 +5,4 @@ dist
 public/images/*.webp
 .vercel
 .env*
+*.tsbuildinfo
