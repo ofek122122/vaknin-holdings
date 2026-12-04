@@ -26,7 +26,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
           {brand.name}
         </span>
         <span
-          className={`mt-1.5 text-[0.66rem] font-bold tracking-[0.55em] md:text-[0.8rem] uppercase transition-colors duration-700 ${
+          className={`mt-1.5 text-[0.75rem] font-bold tracking-[0.5em] md:text-[0.8rem] uppercase transition-colors duration-700 ${
             light ? "text-gold-soft" : "text-gold"
           }`}
         >

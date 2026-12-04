@@ -25,20 +25,20 @@ export default function Neighborhood() {
 
       {/* …then the whole image, uncropped */}
       <div className="container-x mt-16 md:mt-24">
-        <figure>
+        <figure className="-mx-6 sm:mx-0">
           <div data-reveal="image" className="overflow-hidden">
             <div>
               <img
                 src={neighborhood.image}
                 alt={neighborhood.imageAlt}
-                loading="lazy"
+                loading="eager" decoding="async"
                 width={1672}
                 height={941}
                 className="block h-auto w-full"
               />
             </div>
           </div>
-          <figcaption data-reveal="fade" className="mt-6 text-center text-sm leading-relaxed tracking-wide text-paper/55">
+          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-sm sm:px-0 leading-relaxed tracking-wide text-paper/55">
             {neighborhood.disclaimer}
           </figcaption>
         </figure>

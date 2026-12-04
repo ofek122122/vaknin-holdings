@@ -29,20 +29,20 @@ export default function Story() {
 
       {/* …then the whole family and their home, uncropped */}
       <div className="container-x mt-16 md:mt-20">
-        <figure>
+        <figure className="-mx-6 sm:mx-0">
           <div data-reveal="image" className="overflow-hidden">
             <div>
               <img
                 src={story.image}
                 alt={story.imageAlt}
-                loading="lazy"
+                loading="eager" decoding="async"
                 width={1672}
                 height={941}
                 className="block h-auto w-full"
               />
             </div>
           </div>
-          <figcaption data-reveal="fade" className="mt-6 text-center text-sm leading-relaxed tracking-wide text-mute">
+          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-sm sm:px-0 leading-relaxed tracking-wide text-mute">
             {story.disclaimer}
           </figcaption>
         </figure>

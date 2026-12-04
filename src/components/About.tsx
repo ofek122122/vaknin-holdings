@@ -35,7 +35,7 @@ export default function About() {
         <div className="lg:col-span-6 lg:col-start-7">
           <p
             data-reveal="fade"
-            className="font-serif text-[1.65rem] leading-[1.45] font-normal text-ink md:text-[2rem]"
+            className="font-serif text-[1.4rem] leading-[1.5] font-normal text-ink sm:text-[1.65rem] md:text-[2rem]"
           >
             {about.body}
           </p>

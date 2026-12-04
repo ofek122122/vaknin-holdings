@@ -43,7 +43,7 @@ export default function Vision() {
                 style={{ "--d": `${i * 0.12}s` } as React.CSSProperties}
               >
                 <div className="h-full w-full">
-                  <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={img.src} alt={img.alt} loading="eager" decoding="async" className="h-full w-full object-cover" />
                 </div>
               </div>
             ))}
