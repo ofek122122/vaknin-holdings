@@ -38,7 +38,7 @@ export default function Neighborhood() {
               />
             </div>
           </div>
-          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-sm sm:px-0 leading-relaxed tracking-wide text-paper/55">
+          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-[0.95rem] sm:px-0 leading-relaxed tracking-wide text-paper/55">
             {neighborhood.disclaimer}
           </figcaption>
         </figure>

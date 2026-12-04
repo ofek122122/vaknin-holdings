@@ -20,7 +20,7 @@ export function LegalLayout({ eyebrow, title, intro, children }: { eyebrow: stri
           <div className="max-w-3xl">
             <p className="label text-gold-ink">{eyebrow}</p>
             <h1 className="mt-6 font-serif text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] font-bold text-night">{title}</h1>
-            <p className="mt-6 text-sm text-mute">Last updated: {LAST_UPDATED}</p>
+            <p className="mt-6 text-[0.95rem] text-mute">Last updated: {LAST_UPDATED}</p>
             <div className="mt-8 font-serif text-[1.35rem] leading-[1.55] text-ink md:text-[1.5rem]">{intro}</div>
           </div>
           <div className="legal mt-14 max-w-3xl border-t border-line pt-4">{children}</div>
@@ -35,7 +35,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
   return (
     <section className="border-b border-line py-10">
       <h2 className="font-serif text-[1.65rem] leading-snug font-bold text-night md:text-[1.9rem]">{title}</h2>
-      <div className="mt-5 space-y-4 text-[1.08rem] leading-[1.8] text-ink/85 [&_a]:text-gold-ink [&_a]:underline [&_a]:underline-offset-4 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-night [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+      <div className="mt-5 space-y-4 text-[1.15rem] leading-[1.8] text-ink/85 [&_a]:text-gold-ink [&_a]:underline [&_a]:underline-offset-4 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-night [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
         {children}
       </div>
     </section>

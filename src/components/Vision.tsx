@@ -13,7 +13,7 @@ export default function Vision() {
               <Lines lines={["We see a", "beginning."]} delay={0.18} />
             </span>
           </h2>
-          <div className="mt-10 space-y-5 text-[1.15rem] leading-[1.85] text-ink/80">
+          <div className="mt-10 space-y-5 text-[1.25rem] md:text-[1.35rem] leading-[1.85] text-ink/80">
             {vision.paragraphs.map((p, i) => (
               <p key={i} data-reveal="fade" style={{ "--d": `${0.1 + i * 0.1}s` } as React.CSSProperties}>
                 {p}

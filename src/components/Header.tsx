@@ -57,7 +57,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
           <div className="flex items-center gap-4">
             <a
               href={navCta.href}
-              className={`btn-lux hidden !px-8 !py-[1.1rem] whitespace-nowrap text-[0.88rem] font-bold tracking-[0.2em] uppercase md:inline-flex ${
+              className={`btn-lux hidden !px-8 !py-[1.1rem] whitespace-nowrap text-[0.95rem] font-bold tracking-[0.18em] uppercase md:inline-flex ${
                 light ? "text-paper" : "text-night"
               }`}
             >
@@ -114,7 +114,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
             href={navCta.href}
             onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
-            className="btn-lux solid mt-12 text-[0.82rem] font-bold tracking-[0.24em] uppercase"
+            className="btn-lux solid mt-12 text-[0.95rem] font-bold tracking-[0.2em] uppercase"
           >
             {navCta.label}
           </a>

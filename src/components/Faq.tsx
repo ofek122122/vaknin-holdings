@@ -16,7 +16,7 @@ export default function Faq() {
               <Lines lines={["Straightforward", "questions."]} delay={0.1} />
             </span>
           </h2>
-          <p data-reveal="fade" className="mt-8 max-w-xs text-[1.2rem] leading-relaxed text-mute" style={{ "--d": "0.2s" } as React.CSSProperties}>
+          <p data-reveal="fade" className="mt-8 max-w-xs text-[1.3rem] leading-relaxed text-mute" style={{ "--d": "0.2s" } as React.CSSProperties}>
             {faq.intro}
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function Faq() {
                 >
                   <div className="overflow-hidden">
                     <p
-                      className={`max-w-2xl pb-9 pl-14 text-[1.12rem] leading-[1.85] text-ink/75 transition-opacity duration-700 ${
+                      className={`max-w-2xl pb-9 pl-14 text-[1.25rem] leading-[1.85] text-ink/75 transition-opacity duration-700 ${
                         open ? "opacity-100" : "opacity-0"
                       }`}
                     >

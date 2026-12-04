@@ -41,7 +41,7 @@ export default function Journey() {
                 {numerals[i]}
               </span>
               <h3 className="mt-10 font-serif text-[1.9rem] leading-tight font-bold">{step.title}</h3>
-              <p className="mt-5 text-[1.12rem] leading-[1.75] text-paper/75 transition-colors duration-700 group-hover:text-paper/90">{step.body}</p>
+              <p className="mt-5 text-[1.25rem] leading-[1.75] text-paper/75 transition-colors duration-700 group-hover:text-paper/90">{step.body}</p>
             </li>
           ))}
         </ol>

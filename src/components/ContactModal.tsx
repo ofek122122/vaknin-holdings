@@ -159,7 +159,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-lux mt-10 text-[0.7rem] font-bold tracking-[0.28em] text-night uppercase"
+                className="btn-lux mt-10 text-[0.85rem] font-bold tracking-[0.24em] text-night uppercase"
               >
                 Close
               </button>
@@ -228,7 +228,7 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                   </p>
                 )}
 
-                <p className="text-xs leading-relaxed text-mute">
+                <p className="text-[0.8rem] leading-relaxed text-mute [@media(max-height:700px)]:text-[0.72rem] [@media(max-height:700px)]:leading-snug">
                   By sending, you agree that Vaknin Holdings may contact you by email, phone, or text message about your
                   inquiry. Message and data rates may apply; reply STOP to opt out. See our{" "}
                   <a href="/privacy" target="_blank" rel="noopener" className="text-gold-ink underline underline-offset-2" tabIndex={open ? 0 : -1}>
@@ -238,12 +238,12 @@ export default function ContactModal({ open, onClose }: { open: boolean; onClose
                 </p>
 
                 <div className="mt-[clamp(0.25rem,1vh,0.75rem)] flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-mute [@media(max-height:700px)]:hidden">* Required</p>
+                  <p className="text-[0.8rem] text-mute [@media(max-height:700px)]:hidden">* Required</p>
                   <button
                     type="submit"
                     disabled={status === "sending"}
                     tabIndex={open ? 0 : -1}
-                    className="btn-lux solid !py-[clamp(0.85rem,2vh,1.15rem)] text-[0.72rem] font-bold tracking-[0.28em] uppercase disabled:opacity-60"
+                    className="btn-lux solid !py-[clamp(0.85rem,2vh,1.15rem)] text-[0.85rem] font-bold tracking-[0.24em] uppercase disabled:opacity-60"
                   >
                     {status === "sending" ? form.sending : form.submit}
                     {status !== "sending" && <ArrowRight size={16} strokeWidth={1.5} />}
@@ -269,7 +269,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="label text-[0.65rem] text-mute">
+      <label htmlFor={id} className="label text-[0.78rem] text-mute [@media(max-height:700px)]:text-[0.7rem]">
         {label}
         {required && <span className="text-gold-ink"> *</span>}
       </label>

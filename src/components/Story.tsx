@@ -42,7 +42,7 @@ export default function Story() {
               />
             </div>
           </div>
-          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-sm sm:px-0 leading-relaxed tracking-wide text-mute">
+          <figcaption data-reveal="fade" className="mt-6 px-6 text-center text-[0.95rem] sm:px-0 leading-relaxed tracking-wide text-mute">
             {story.disclaimer}
           </figcaption>
         </figure>

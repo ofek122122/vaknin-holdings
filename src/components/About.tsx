@@ -64,7 +64,7 @@ export default function About() {
               >
                 <span className="flex items-center gap-5">
                   <span className="font-serif text-lg text-gold-ink italic">0{i + 1}</span>
-                  <span className="text-[1.15rem] text-ink transition-transform duration-700 ease-[var(--ease-lux)] group-hover:translate-x-2">
+                  <span className="text-[1.3rem] text-ink transition-transform duration-700 ease-[var(--ease-lux)] group-hover:translate-x-2">
                     {a}
                   </span>
                 </span>

@@ -57,7 +57,7 @@
 }
 
 @utility label {
-  @apply font-sans text-[0.8rem] font-bold tracking-[0.26em] uppercase;
+  @apply font-sans text-[0.9rem] font-bold tracking-[0.22em] uppercase;
 }
 
 @utility container-x {

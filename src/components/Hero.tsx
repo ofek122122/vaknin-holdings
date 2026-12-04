@@ -31,10 +31,18 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="container-x pt-20 pb-16 md:pt-28 md:pb-24">
           <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${v}`}>
             <span data-reveal="rule" className={`block h-px w-14 bg-gold ${v}`} style={{ "--d": "0.2s" } as React.CSSProperties} />
-            <span data-reveal="fade" className={`font-sans text-[0.8rem] font-bold tracking-[0.2em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-gold-soft ${v}`} style={{ "--d": "0.25s" } as React.CSSProperties}>
-              {hero.eyebrow}
+            <span data-reveal="fade" className={`font-sans text-[0.875rem] font-bold tracking-[0.16em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-gold-soft ${v}`} style={{ "--d": "0.25s" } as React.CSSProperties}>
+              {hero.eyebrow.split(" · ").map((part, i, all) => (
+                <span key={part}>
+                  <span className="whitespace-nowrap">
+                    {part}
+                    {i < all.length - 1 && " ·"}
+                  </span>
+                  {i < all.length - 1 && " "}
+                </span>
+              ))}
             </span>
-            <span data-reveal="fade" className={`font-sans text-[0.8rem] font-bold tracking-[0.2em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-paper/65 ${v}`} style={{ "--d": "0.35s" } as React.CSSProperties}>
+            <span data-reveal="fade" className={`font-sans text-[0.875rem] font-bold tracking-[0.16em] sm:text-[0.95rem] sm:tracking-[0.18em] uppercase text-paper/65 ${v}`} style={{ "--d": "0.35s" } as React.CSSProperties}>
               Formed {about.formed.year} · New York
             </span>
           </div>
@@ -52,18 +60,18 @@ export default function Hero({ ready }: { ready: boolean }) {
           <div className="mt-12 grid items-end gap-10 md:mt-16 lg:grid-cols-12">
             <div data-reveal="fade" className={`lg:col-span-6 ${v}`} style={{ "--d": "0.9s" } as React.CSSProperties}>
               <p className="font-serif text-[1.7rem] leading-snug text-paper md:text-[2rem]">{hero.lead}</p>
-              <p className="mt-4 max-w-lg text-[1.15rem] leading-relaxed text-paper/75">{hero.body}</p>
+              <p className="mt-4 max-w-xl text-[1.3rem] md:text-[1.45rem] leading-relaxed text-paper/75">{hero.body}</p>
             </div>
             <div
               data-reveal="fade"
-              className={`flex flex-col gap-4 sm:flex-row lg:col-span-6 lg:justify-end ${v}`}
+              className={`flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:col-span-6 lg:justify-end ${v}`}
               style={{ "--d": "1.05s" } as React.CSSProperties}
             >
-              <a href={hero.primary.href} className="btn-lux solid text-[0.8rem] font-bold tracking-[0.24em] uppercase">
+              <a href={hero.primary.href} className="btn-lux solid text-[0.88rem] font-bold tracking-[0.18em] uppercase sm:text-[0.95rem] sm:tracking-[0.2em] sm:whitespace-nowrap justify-center lg:min-w-[21rem]">
                 {hero.primary.label}
                 <ArrowRight size={17} strokeWidth={1.5} />
               </a>
-              <a href={hero.secondary.href} className="btn-lux text-[0.8rem] font-bold tracking-[0.24em] text-paper uppercase">
+              <a href={hero.secondary.href} className="btn-lux text-[0.88rem] font-bold tracking-[0.18em] text-paper uppercase sm:text-[0.95rem] sm:tracking-[0.2em] sm:whitespace-nowrap justify-center lg:min-w-[21rem]">
                 {hero.secondary.label}
               </a>
             </div>

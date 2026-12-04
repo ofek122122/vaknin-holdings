@@ -24,10 +24,10 @@ export default function Footer() {
         {/* Fair housing */}
         <div className="flex items-start gap-4 border-t border-paper/10 py-8 text-paper/70">
           <EqualHousingLogo className="h-11 w-11 shrink-0 text-paper/80" />
-          <p className="max-w-3xl text-sm leading-relaxed">{equalHousingStatement}</p>
+          <p className="max-w-3xl text-[0.95rem] leading-relaxed">{equalHousingStatement}</p>
         </div>
 
-        <div className="flex flex-col justify-between gap-5 border-t border-paper/10 pt-8 text-sm text-paper/65 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-5 border-t border-paper/10 pt-8 text-[0.95rem] text-paper/65 md:flex-row md:items-center">
           <span>
             {footer.copyright.replace("Vaknin Holdings.", `${company.legalName}.`)} · {company.state}
           </span>

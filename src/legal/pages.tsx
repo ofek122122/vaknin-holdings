@@ -152,7 +152,7 @@ export function PrivacyPolicy() {
         <p>
           Questions about this policy or our privacy practices? <ContactLine topic="Privacy" start />.
         </p>
-        <p className="text-sm text-mute">Effective date: {LAST_UPDATED}.</p>
+        <p className="text-[0.95rem] text-mute">Effective date: {LAST_UPDATED}.</p>
       </Section>
     </LegalLayout>
   );

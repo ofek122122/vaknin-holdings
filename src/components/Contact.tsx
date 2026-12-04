@@ -37,7 +37,7 @@ export default function Contact() {
             type="button"
             onClick={() => setOpen(true)}
             aria-haspopup="dialog"
-            className="btn-lux solid text-[0.82rem] font-bold tracking-[0.24em] uppercase"
+            className="btn-lux solid text-[0.95rem] font-bold tracking-[0.2em] uppercase"
           >
             {contact.cta}
             <ArrowRight size={16} strokeWidth={1.25} />
