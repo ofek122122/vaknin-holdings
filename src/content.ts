@@ -46,7 +46,7 @@ export const marquee = [
 export const about = {
   eyebrow: "About the Company",
   title: "Vaknin Holdings LLC",
-  body: "VAKNIN HOLDINGS LLC is a U.S. company formed in the State of New York on March 12, 2015. The company focuses on identifying, acquiring, and selling land in the United States. Its activities include evaluating market opportunities, reviewing property information, coordinating due diligence, and marketing land to individual buyers and investors.",
+  body: "VAKNIN HOLDINGS LLC is a U.S. company formed in the State of New York on March 12, 2015. The company is engaged in real estate, acquiring and selling land in the United States. Its activities include evaluating market opportunities, reviewing property information, coordinating due diligence, and marketing land to individual buyers and investors.",
   formed: { year: 2015, label: "Formed March 12, 2015" },
   facts: [
     { label: "State of formation", value: "New York" },
